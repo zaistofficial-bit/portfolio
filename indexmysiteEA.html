@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلال الزهراني - Talal Al-Zahrani</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --primary-dark: #27ae60;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --white: #ffffff;
+            --gray: #7f8c8d;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+            transition: background 0.3s;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Language Switcher */
+        .lang-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            left: auto;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+        [dir="ltr"] .lang-switcher {
+            right: auto;
+            left: 20px;
+        }
+        .lang-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .lang-btn:hover {
+            background: var(--primary-dark);
+        }
+        .lang-btn.active {
+            background: var(--dark);
+        }
+        /* Header */
+        header {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+        }
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+        .social-links {
+            margin-top: 20px;
+        }
+        .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 10px;
+            transition: transform 0.3s;
+        }
+        .social-links a:hover {
+            transform: scale(1.2);
+            color: var(--primary);
+        }
+        /* About */
+        .about {
+            padding: 60px 0;
+            background: var(--white);
+        }
+        .about h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+        }
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+        .about-text {
+            flex: 2;
+            font-size: 1.2rem;
+        }
+        .about-text p {
+            margin-bottom: 15px;
+        }
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+        .about-image i {
+            font-size: 10rem;
+            color: var(--primary);
+        }
+        /* Skills */
+        .skills {
+            padding: 60px 0;
+            background: var(--light);
+        }
+        .skills h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+        }
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        .skill-item {
+            background: var(--white);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+        }
+        [dir="ltr"] .skill-item {
+            border-left: none;
+            border-right: 4px solid var(--primary);
+        }
+        /* Projects */
+        .projects {
+            padding: 60px 0;
+            background: var(--white);
+        }
+        .projects h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .project-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        .project-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .project-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        .project-card p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        .project-card a {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .project-card a:hover {
+            background: var(--primary-dark);
+        }
+        /* Experience */
+        .experience {
+            padding: 60px 0;
+            background: var(--light);
+        }
+        .experience h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+        }
+        .exp-item {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-right: 4px solid var(--primary);
+        }
+        [dir="ltr"] .exp-item {
+            border-right: none;
+            border-left: 4px solid var(--primary);
+        }
+        .exp-item h3 {
+            color: var(--dark);
+        }
+        .exp-item .company {
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+        .exp-item .date {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        /* Contact */
+.contact {
+    background: var(--dark);
+    color: white;
+    padding: 60px 0;
+}
+
+.contact h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+    color: var(--primary);
+}
+
+.contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(2px);
+    padding: 12px 24px;
+    border-radius: 60px;
+    text-decoration: none;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.contact-link:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    color: white;
+}
+
+.contact-link i {
+    font-size: 1.3rem;
+}
+
+/* معالجة رقم الهاتف لعرضه بشكل صحيح في RTL */
+.phone-link span {
+    direction: ltr;
+    unicode-bidi: embed;
+    display: inline-block;
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .contact-info {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .contact-link {
+        justify-content: center;
+    }
+}
+        /* Footer */
+        footer {
+            background: #1a252f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 1rem;
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .about-content { flex-direction: column; }
+            .about-image i { font-size: 7rem; }
+            .contact-info { flex-direction: column; align-items: center; }
+            .lang-switcher { top: 10px; right: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" id="langAr">🇸🇦 عربي</button>
+        <button class="lang-btn" id="langEn">🇬🇧 English</button>
+    </div>
+
+    <header>
+        <div class="container">
+            <h1 id="name">طلال الزهراني</h1>
+            <p id="title">مطور برمجيات محترف | 12+ سنة خبرة</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-upwork"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="about">
+        <div class="container">
+            <h2 id="aboutTitle">عني</h2>
+            <div class="about-content">
+                <div class="about-text" id="aboutText">
+                    <p>محلل أنظمة ومبرمج بخبرة تزيد عن 12 عاماً في مجال تكنولوجيا المعلومات. عملت سابقاً في النيابة العامة بالرياض، وأمتلك بكالوريوس نظم معلومات. أجيد بناء المواقع، تطوير التطبيقات، ودمج تقنيات الذكاء الاصطناعي.</p>
+                    <p>حالياً أعمل كمستقل (Freelancer) وأساعد الأفراد والشركات في تحويل أفكارهم إلى حلول تقنية مبتكرة. شغفي هو تبسيط التكنولوجيا وجعلها في متناول الجميع، خاصة الأطفال والمجتمعات المحتاجة.</p>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills">
+        <div class="container">
+            <h2 id="skillsTitle">المهارات</h2>
+            <div class="skills-grid" id="skillsList">
+                <span class="skill-item">HTML/CSS</span>
+                <span class="skill-item">JavaScript</span>
+                <span class="skill-item">Python</span>
+                <span class="skill-item">SQL</span>
+                <span class="skill-item">Web Development</span>
+                <span class="skill-item">API Integration</span>
+                <span class="skill-item">Git/GitHub</span>
+                <span class="skill-item">Responsive Design</span>
+                <span class="skill-item">AI Development</span>
+                <span class="skill-item">Windows Server</span>
+                <span class="skill-item">Problem Solving</span>
+                <span class="skill-item">Debugging</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects">
+        <div class="container">
+            <h2 id="projectsTitle">مشاريعي</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <i class="fas fa-robot"></i>
+                    <h3 id="proj1Title">تطبيق الذكاء الاصطناعي Q&A</h3>
+                    <p id="proj1Desc">تطبيق بسيط يوضح كيفية دمج OpenAI مع Python، مع أسئلة وأجوبة ذكية.</p>
+                    <a href="#" id="proj1Link">عرض المشروع</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-globe"></i>
+                    <h3 id="proj2Title">الموقع الشخصي</h3>
+                    <p id="proj2Desc">هذا الموقع الذي تراه الآن، تم تصميمه ليكون واجهة احترافية تعرض أعمالي.</p>
+                    <a href="#" id="proj2Link">عرض المشروع</a>
+                </div>
+                <div class="project-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3 id="proj3Title">دليل الواجب الذكي</h3>
+                    <p id="proj3Desc">تطبيق تعليمي يساعد الأطفال على حل الواجبات عبر تلميحات تدريجية، مع تعزيز العادات الإيجابية.</p>
+                    <a href="#" id="proj3Link">عرض المشروع</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience">
+        <div class="container">
+            <h2 id="expTitle">الخبرة العملية</h2>
+            <div class="exp-item">
+                <h3 id="exp1Title">محلل أنظمة ومبرمج</h3>
+                <div class="company" id="exp1Company">النيابة العامة - الرياض</div>
+                <div class="date" id="exp1Date">2020 - 2025</div>
+                <p id="exp1Desc">تطوير وصيانة أنظمة المعلومات، دعم فني، صيانة شبكات وعتاد، تحليل متطلبات النظام وتنفيذ الحلول.</p>
+            </div>
+            <div class="exp-item">
+                <h3 id="exp2Title">مطور برمجيات مستقل</h3>
+                <div class="company" id="exp2Company">Freelance</div>
+                <div class="date" id="exp2Date">2025 - حتى الآن</div>
+                <p id="exp2Desc">بناء تطبيقات ويب، دمج الذكاء الاصطناعي، تطوير أدوات آلية، حل مشاكل تقنية للعملاء حول العالم.</p>
+            </div>
+        </div>
+    </section>
+
+<section class="contact">
+    <div class="container">
+        <h2 id="contactTitle">تواصل معي</h2>
+        <div class="contact-info">
+            <a href="mailto:alhilaliaboasal@gmail.com" class="contact-link">
+                <i class="fas fa-envelope"></i>
+                <span>alhilaliaboasal@gmail.com</span>
+            </a>
+            <a href="tel:+966544518031" class="contact-link phone-link">
+                <i class="fas fa-phone"></i>
+                <span dir="ltr">+966 54 451 8031</span>
+            </a>
+            <a href="https://www.google.com/maps/search/ألبانيا+مخيم+لاجئين" target="_blank" class="contact-link">
+                <i class="fas fa-map-marker-alt"></i>
+                <span id="location">ألبانيا (مخيم)</span>
+            </a>
+            <a href="https://misbarlp.carrd.co" target="_blank" class="contact-link">
+                <i class="fas fa-globe"></i>
+                <span>الصفحة التعريفية</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+    <footer>
+        <p id="footer">© 2026 طلال الزهراني - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        // Translations
+        const translations = {
+            ar: {
+                name: "طلال الزهراني",
+                title: "مطور برمجيات محترف | 12+ سنة خبرة",
+                aboutTitle: "عني",
+                aboutText: "<p>محلل أنظمة ومبرمج بخبرة تزيد عن 12 عاماً في مجال تكنولوجيا المعلومات. عملت سابقاً في النيابة العامة بالرياض، وأمتلك بكالوريوس نظم معلومات. أجيد بناء المواقع، تطوير التطبيقات، ودمج تقنيات الذكاء الاصطناعي.</p><p>حالياً أعمل كمستقل (Freelancer) وأساعد الأفراد والشركات في تحويل أفكارهم إلى حلول تقنية مبتكرة. شغفي هو تبسيط التكنولوجيا وجعلها في متناول الجميع، خاصة الأطفال والمجتمعات المحتاجة.</p>",
+                skillsTitle: "المهارات",
+                projectsTitle: "مشاريعي",
+                proj1Title: "تطبيق الذكاء الاصطناعي Q&A",
+                proj1Desc: "تطبيق بسيط يوضح كيفية دمج OpenAI مع Python، مع أسئلة وأجوبة ذكية.",
+                proj1Link: "عرض المشروع",
+                proj2Title: "الموقع الشخصي",
+                proj2Desc: "هذا الموقع الذي تراه الآن، تم تصميمه ليكون واجهة احترافية تعرض أعمالي.",
+                proj2Link: "عرض المشروع",
+                proj3Title: "دليل الواجب الذكي",
+                proj3Desc: "تطبيق تعليمي يساعد الأطفال على حل الواجبات عبر تلميحات تدريجية، مع تعزيز العادات الإيجابية.",
+                proj3Link: "عرض المشروع",
+                expTitle: "الخبرة العملية",
+                exp1Title: "محلل أنظمة ومبرمج",
+                exp1Company: "النيابة العامة - الرياض",
+                exp1Date: "2020 - 2025",
+                exp1Desc: "تطوير وصيانة أنظمة المعلومات، دعم فني، صيانة شبكات وعتاد، تحليل متطلبات النظام وتنفيذ الحلول.",
+                exp2Title: "مطور برمجيات مستقل",
+                exp2Company: "Freelance",
+                exp2Date: "2025 - حتى الآن",
+                exp2Desc: "بناء تطبيقات ويب، دمج الذكاء الاصطناعي، تطوير أدوات آلية، حل مشاكل تقنية للعملاء حول العالم.",
+                contactTitle: "تواصل معي",
+                location: "ألبانيا (مخيم)",
+                footer: "© 2026 طلال الزهراني - جميع الحقوق محفوظة"
+            },
+            en: {
+                name: "Talal Al-Zahrani",
+                title: "Professional Software Developer | 12+ Years Experience",
+                aboutTitle: "About Me",
+                aboutText: "<p>Systems analyst and programmer with over 12 years of experience in IT. Previously worked at the Public Prosecution in Riyadh, holding a Bachelor's in Information Systems. I specialize in web development, application development, and AI integration.</p><p>Currently working as a freelancer, helping individuals and companies turn their ideas into innovative technical solutions. My passion is simplifying technology and making it accessible to everyone, especially children and underserved communities.</p>",
+                skillsTitle: "Skills",
+                projectsTitle: "My Projects",
+                proj1Title: "AI Q&A Application",
+                proj1Desc: "A simple app demonstrating OpenAI integration with Python, featuring smart Q&A.",
+                proj1Link: "View Project",
+                proj2Title: "Personal Website",
+                proj2Desc: "The website you're viewing now, designed as a professional portfolio showcasing my work.",
+                proj2Link: "View Project",
+                proj3Title: "Smart Homework Guide",
+                proj3Desc: "An educational app that helps children solve homework through gradual hints, promoting positive habits.",
+                proj3Link: "View Project",
+                expTitle: "Work Experience",
+                exp1Title: "Systems Analyst & Programmer",
+                exp1Company: "Public Prosecution - Riyadh",
+                exp1Date: "2020 - 2025",
+                exp1Desc: "Developed and maintained information systems, provided technical support, maintained networks and hardware, analyzed system requirements and implemented solutions.",
+                exp2Title: "Freelance Software Developer",
+                exp2Company: "Freelance",
+                exp2Date: "2025 - Present",
+                exp2Desc: "Building web applications, integrating AI, developing automation tools, solving technical problems for clients worldwide.",
+                contactTitle: "Contact Me",
+                location: "Albania (Camp)",
+                footer: "© 2026 Talal Al-Zahrani - All rights reserved"
+            }
+        };
+
+        // DOM elements
+        const langAr = document.getElementById('langAr');
+        const langEn = document.getElementById('langEn');
+        const htmlTag = document.documentElement;
+
+        function setLanguage(lang) {
+            const t = translations[lang];
+            document.getElementById('name').textContent = t.name;
+            document.getElementById('title').textContent = t.title;
+            document.getElementById('aboutTitle').textContent = t.aboutTitle;
+            document.getElementById('aboutText').innerHTML = t.aboutText;
+            document.getElementById('skillsTitle').textContent = t.skillsTitle;
+            document.getElementById('projectsTitle').textContent = t.projectsTitle;
+            document.getElementById('proj1Title').textContent = t.proj1Title;
+            document.getElementById('proj1Desc').textContent = t.proj1Desc;
+            document.getElementById('proj1Link').textContent = t.proj1Link;
+            document.getElementById('proj2Title').textContent = t.proj2Title;
+            document.getElementById('proj2Desc').textContent = t.proj2Desc;
+            document.getElementById('proj2Link').textContent = t.proj2Link;
+            document.getElementById('proj3Title').textContent = t.proj3Title;
+            document.getElementById('proj3Desc').textContent = t.proj3Desc;
+            document.getElementById('proj3Link').textContent = t.proj3Link;
+            document.getElementById('expTitle').textContent = t.expTitle;
+            document.getElementById('exp1Title').textContent = t.exp1Title;
+            document.getElementById('exp1Company').textContent = t.exp1Company;
+            document.getElementById('exp1Date').textContent = t.exp1Date;
+            document.getElementById('exp1Desc').textContent = t.exp1Desc;
+            document.getElementById('exp2Title').textContent = t.exp2Title;
+            document.getElementById('exp2Company').textContent = t.exp2Company;
+            document.getElementById('exp2Date').textContent = t.exp2Date;
+            document.getElementById('exp2Desc').textContent = t.exp2Desc;
+            document.getElementById('contactTitle').textContent = t.contactTitle;
+            document.getElementById('location').textContent = t.location;
+            document.getElementById('footer').textContent = t.footer;
+
+            // Update direction and language attribute
+            if (lang === 'ar') {
+                htmlTag.setAttribute('dir', 'rtl');
+                htmlTag.setAttribute('lang', 'ar');
+                langAr.classList.add('active');
+                langEn.classList.remove('active');
+            } else {
+                htmlTag.setAttribute('dir', 'ltr');
+                htmlTag.setAttribute('lang', 'en');
+                langEn.classList.add('active');
+                langAr.classList.remove('active');
+            }
+        }
+
+        langAr.addEventListener('click', () => setLanguage('ar'));
+        langEn.addEventListener('click', () => setLanguage('en'));
+
+        // Default language (Arabic)
+        setLanguage('ar');
+    </script>
+</body>
+</html>
